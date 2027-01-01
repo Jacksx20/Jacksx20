@@ -20,6 +20,8 @@ jobs:
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
+          # 与 3D Contrib 保持一致，传入 token 抓取完整贡献数据，避免匿名抓取漏日期导致绿点对不上
+          github_token: ${{ secrets.GITHUB_TOKEN }}
           outputs: |
             dist/profile-snake-contrib/github-contribution-grid-snake.svg
             dist/profile-snake-contrib/github-contribution-grid-snake-dark.svg?palette=github-dark
